@@ -1,0 +1,2732 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="theme-color" content="#060B18"/>
+    <title>NMBV — noMoreBadViruses | iOS Security Suite Setup</title>
+    <meta name="description" content="Build your personal cybersecurity layer for iPhone. 5 shortcuts, 12+ scanners, zero setup required."/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Syne:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --bg-primary: #060B18;
+            --bg-card: #0D1525;
+            --bg-card-hover: #111b2e;
+            --accent-green: #00FF94;
+            --accent-red: #FF3B5C;
+            --accent-amber: #FFB800;
+            --text-primary: #FFFFFF;
+            --text-secondary: #8B9AB0;
+            --text-muted: #5A6A7A;
+            --border: #1a2535;
+            --border-glow: rgba(0, 255, 148, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* Animated Grid Background */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+            background-image: 
+                linear-gradient(rgba(0, 255, 148, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 148, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(6, 11, 24, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .shield-icon {
+            width: 32px;
+            height: 32px;
+            position: relative;
+        }
+
+        .shield-ring {
+            position: absolute;
+            border: 2px solid var(--accent-green);
+            border-radius: 50%;
+            opacity: 0;
+            animation: shieldPulse 2s ease-out infinite;
+        }
+
+        .shield-ring:nth-child(1) {
+            width: 100%;
+            height: 100%;
+            animation-delay: 0s;
+        }
+
+        .shield-ring:nth-child(2) {
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+            animation-delay: 0.3s;
+        }
+
+        .shield-ring:nth-child(3) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            animation-delay: 0.6s;
+            background: var(--accent-green);
+            opacity: 0.8;
+        }
+
+        @keyframes shieldPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent-green);
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bar {
+            width: 100px;
+            height: 6px;
+            background: var(--bg-card);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), #00cc76);
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            color: var(--accent-green);
+            min-width: 40px;
+            text-align: right;
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+            padding-top: 70px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 40px 20px 60px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-shield {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .hero-shield .shield-ring {
+            border-width: 3px;
+        }
+
+        .hero-shield .shield-ring:nth-child(3) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .hero-title {
+            font-size: clamp(28px, 8vw, 42px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-green);
+            color: var(--bg-primary);
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(0, 255, 148, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(0, 255, 148, 0.5);
+        }
+
+        .cta-note {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 40px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--accent-green);
+            border-radius: 2px;
+        }
+
+        /* How It Works Cards */
+        .how-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .how-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .how-card:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-4px);
+        }
+
+        .how-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .how-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .how-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Shortcut Accordion */
+        .shortcuts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .shortcut-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .shortcut-card.active {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 20px rgba(0, 255, 148, 0.1);
+        }
+
+        .shortcut-card.completed {
+            border-color: var(--accent-green);
+        }
+
+        .shortcut-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            gap: 16px;
+            transition: background 0.2s ease;
+        }
+
+        .shortcut-header:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .shortcut-emoji {
+            font-size: 28px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 255, 148, 0.1);
+            border-radius: 12px;
+        }
+
+        .shortcut-info {
+            flex: 1;
+        }
+
+        .shortcut-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .shortcut-meta {
+            display: flex;
+            gap: 12px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .step-count {
+            color: var(--accent-green);
+        }
+
+        .completion-badge {
+            background: var(--accent-green);
+            color: var(--bg-primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .shortcut-card.completed .completion-badge {
+            display: block;
+        }
+
+        .shortcut-toggle {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .shortcut-card.active .shortcut-toggle {
+            transform: rotate(180deg);
+        }
+
+        .shortcut-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .shortcut-card.active .shortcut-content {
+            max-height: 5000px;
+        }
+
+        .shortcut-description {
+            padding: 0 20px 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Steps */
+        .steps-container {
+            padding: 0 20px 20px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .step-item:hover {
+            border-color: var(--border);
+        }
+
+        .step-item.completed {
+            background: rgba(0, 255, 148, 0.05);
+            border-color: var(--accent-green);
+        }
+
+        .step-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            margin-top: 2px;
+        }
+
+        .step-checkbox:hover {
+            border-color: var(--accent-green);
+        }
+
+        .step-item.completed .step-checkbox {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .step-checkbox svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.2s ease;
+        }
+
+        .step-item.completed .step-checkbox svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--accent-green);
+            margin-bottom: 4px;
+        }
+
+        .step-text {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .step-hint {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 8px 12px;
+            background: var(--bg-primary);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-amber);
+        }
+
+        .step-url {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .url-code {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--accent-green);
+            background: var(--bg-primary);
+            padding: 6px 10px;
+            border-radius: 6px;
+            word-break: break-all;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .copy-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            padding: 6px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .copy-btn.copied {
+            background: var(--accent-green);
+            color: var(--bg-primary);
+            border-color: var(--accent-green);
+        }
+
+        /* Completion Banner */
+        .completion-banner {
+            display: none;
+            padding: 16px 20px;
+            background: linear-gradient(90deg, rgba(0, 255, 148, 0.1), rgba(0, 255, 148, 0.05));
+            border-top: 1px solid var(--accent-green);
+            text-align: center;
+            animation: slideIn 0.4s ease;
+        }
+
+        .shortcut-card.completed .completion-banner {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .completion-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        /* Scanners Table */
+        .scanners-table {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .scanners-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .scanners-table th {
+            background: var(--bg-card);
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .scanners-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .scanners-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .scanners-table tr:hover td {
+            background: var(--bg-card-hover);
+        }
+
+        .scanner-name {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .speed-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+        }
+
+        .speed-fast { color: var(--accent-green); }
+        .speed-medium { color: var(--accent-amber); }
+        .speed-ai { color: #8B5CF6; }
+
+        /* FAQ */
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer-content {
+            padding: 0 20px 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 48px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .footer-shield {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .footer-tagline {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .footer-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .footer-col p, .footer-col a {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-green);
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .footer-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .footer-btn:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .footer-copyright {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(6, 11, 24, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            z-index: 1000;
+            padding: 8px 0;
+        }
+
+        .bottom-nav-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            font-size: 11px;
+        }
+
+        .nav-item.active {
+            color: var(--accent-green);
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 90px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Code blocks */
+        .code-block {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            background: var(--bg-primary);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-green);
+            margin: 12px 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Variable highlight */
+        .var-highlight {
+            color: var(--accent-amber);
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .progress-bar {
+                width: 60px;
+            }
+            
+            .stats-row {
+                gap: 16px;
+            }
+            
+            .stat-value {
+                font-size: 20px;
+            }
+            
+            .shortcut-header {
+                padding: 16px;
+            }
+            
+            .shortcut-emoji {
+                width: 40px;
+                height: 40px;
+                font-size: 22px;
+            }
+            
+            .step-item {
+                padding: 12px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .header, .bottom-nav, .back-to-top {
+                display: none;
+            }
+            
+            main {
+                padding-top: 0;
+            }
+            
+            .shortcut-content {
+                max-height: none !important;
+            }
+        }
+    </style>
+<script src="https://www.kimi.com/sdk-seed.js" defer="" data-kimi-disable-watermark="false" data-kimi-analytics="false"></script></head>
+<body>
+    <div class="bg-grid"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="shield-icon">
+                    <div class="shield-ring"></div>
+                    <div class="shield-ring"></div>
+                    <div class="shield-ring">🛡</div>
+                </div>
+                <span class="logo-text">NMBV <span>noMoreBadViruses</span></span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-shield">
+                <div class="shield-ring"></div>
+                <div class="shield-ring"></div>
+                <div class="shield-ring">🛡</div>
+            </div>
+            <h1 class="hero-title">noMoreBadViruses</h1>
+            <p class="hero-subtitle">Your personal cybersecurity layer for iPhone. Scan any link, code, or message before you open it.</p>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Shortcuts</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12+</div>
+                    <div class="stat-label">Scanners</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Setup Required</div>
+                </div>
+            </div>
+
+            <a class="cta-button" href="index.html#shortcuts">
+                Start Building My Security Suite
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+            </a>
+            <p class="cta-note">Takes about 15 minutes · Free forever · No accounts needed</p>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="section fade-in" id="how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="how-cards">
+                <div class="how-card">
+                    <div class="how-icon">🔗</div>
+                    <div class="how-title">Share Any Link</div>
+                    <div class="how-desc">From Safari, Messages, Mail, or any app — just tap Share</div>
+                </div>
+                <div class="how-card">
+                    <div class="how-icon">🛡</div>
+                    <div class="how-title">NMBV Scans It</div>
+                    <div class="how-desc">Across 12+ security engines instantly — no waiting</div>
+                </div>
+                <div class="how-card">
+                    <div class="how-icon">✅</div>
+                    <div class="how-title">You Decide</div>
+                    <div class="how-desc">Open it, block it, or report it — with full confidence</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shortcuts Section -->
+        <section class="section fade-in" id="shortcuts">
+            <h2 class="section-title">The 5 Shortcuts</h2>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px; line-height: 1.6;">
+                Build each shortcut by following the steps below. Check off each step as you complete it — your progress is saved automatically.
+            </p>
+
+            <div class="shortcuts-container">
+                <!-- Shortcut 1: Quick Scan -->
+                <div class="shortcut-card" data-shortcut="quickscan">
+                    <div class="shortcut-header" onclick="toggleShortcut(&#39;quickscan&#39;)">
+                        <div class="shortcut-emoji">⚡</div>
+                        <div class="shortcut-info">
+                            <div class="shortcut-name">NMBV Quick Scan</div>
+                            <div class="shortcut-meta">
+                                <span class="step-count">19 steps</span>
+                                <span>URL Reputation</span>
+                            </div>
+                        </div>
+                        <span class="completion-badge">✅ Complete</span>
+                        <div class="shortcut-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="shortcut-content">
+                        <div class="shortcut-description">
+                            Scans any URL across 4 reputation engines in seconds from your Share Sheet. Perfect for quick gut-checks on suspicious links.
+                        </div>
+                        <div class="steps-container">
+                            <div class="step-item" data-step="quickscan-1">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 1)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 1</div>
+                                    <div class="step-text">Open the <strong>Shortcuts</strong> app on your iPhone.</div>
+                                    <div class="step-hint">Tap the blue Shortcuts icon on your home screen</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-2">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 2)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 2</div>
+                                    <div class="step-text">Tap the <strong>[+]</strong> button in the top right corner to create a new shortcut.</div>
+                                    <div class="step-hint">Large blue plus button, top right of the screen</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-3">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 3)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 3</div>
+                                    <div class="step-text">Tap <strong>&#34;Add Action&#34;</strong> → search for <strong>&#34;Receive&#34;</strong> → select <strong>&#34;Receive Input from Share Sheet&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Set <strong>&#34;Receive&#34;</strong> to: <span class="var-highlight">URLs and Text</span></li>
+                                        <li>Turn ON <strong>&#34;If there&#39;s no input, get from Clipboard&#34;</strong></li>
+                                    </ul>
+                                    <div class="step-hint">Tap the action after adding it, then edit its parameters at the top</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-4">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 4)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 4</div>
+                                    <div class="step-text">Tap <strong>[+]</strong> → search <strong>&#34;If&#34;</strong> → select the <strong>&#34;If&#34;</strong> action</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Set <strong>&#34;Input&#34;</strong> to: <span class="var-highlight">Shortcut Input</span></li>
+                                        <li>Set condition to: <span class="var-highlight">&#34;has no value&#34;</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-5">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 5)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 5</div>
+                                    <div class="step-text">Inside the <strong>If</strong> block, add: <strong>&#34;Show Alert&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">⚠️ Nothing to Scan</span></li>
+                                        <li><strong>Message:</strong> Please share a URL or link to this shortcut. Long-press any link → Share → NMBV Quick Scan.</li>
+                                        <li><strong>Show Cancel button:</strong> OFF</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-6">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 6)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 6</div>
+                                    <div class="step-text">After the Show Alert, add: <strong>&#34;Stop and Output&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Output:</strong> Nothing (leave empty)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-7">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 7)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 7</div>
+                                    <div class="step-text">After <strong>&#34;End If&#34;</strong>, add: <strong>&#34;URL Encode&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>URL:</strong> <span class="var-highlight">Shortcut Input</span></li>
+                                        <li>Tap the action → <strong>Set Variable</strong> → name it <span class="var-highlight">EncodedURL</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-8">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 8)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 8</div>
+                                    <div class="step-text">Add: <strong>&#34;Base64 Encode&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Input:</strong> <span class="var-highlight">Shortcut Input</span></li>
+                                        <li><strong>Mode:</strong> Encode</li>
+                                        <li>Set variable: <span class="var-highlight">B64Raw</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-9">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 9)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 9</div>
+                                    <div class="step-text">Add: <strong>&#34;Replace Text&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Find:</strong> <span class="var-highlight">=</span></li>
+                                        <li><strong>Replace with:</strong> (leave completely empty)</li>
+                                        <li><strong>In:</strong> <span class="var-highlight">B64Raw</span></li>
+                                        <li>Set variable: <span class="var-highlight">VTHash</span></li>
+                                    </ul>
+                                    <div class="step-hint">This removes Base64 padding for VirusTotal compatibility</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-10">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 10)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 10</div>
+                                    <div class="step-text">Add: <strong>&#34;Show Notification&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">🛡 NMBV</span></li>
+                                        <li><strong>Body:</strong> Quick Scan — Choose your scanner...</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-11">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 11)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 11</div>
+                                    <div class="step-text">Add: <strong>&#34;Choose from Menu&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Prompt:</strong> Which scanner?</li>
+                                        <li><strong>Options</strong> (add each one):
+                                            <ol style="margin-top: 4px; padding-left: 16px;">
+                                                <li>⚡ VirusTotal — 72 Engines</li>
+                                                <li>🔍 URLScan.io — Live Preview</li>
+                                                <li>🔒 Google Safe Browsing</li>
+                                                <li>🦆 DuckDuckGo Privacy</li>
+                                                <li>🌐 Open ALL Scanners</li>
+                                            </ol>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-12">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 12)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 12</div>
+                                    <div class="step-text">In the <strong>&#34;⚡ VirusTotal&#34;</strong> branch, add: <strong>&#34;Open URLs&#34;</strong></div>
+                                    <div class="step-url">
+                                        <code class="url-code">https://www.virustotal.com/gui/url/[VTHash]</code>
+                                        <button class="copy-btn" onclick="copyText(event, &#39;https://www.virustotal.com/gui/url/[VTHash]&#39;)">Copy</button>
+                                    </div>
+                                    <div class="step-hint">To insert variable: tap the URL field, tap the variable icon (magic wand), select VTHash</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-13">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 13)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 13</div>
+                                    <div class="step-text">In the <strong>&#34;🔍 URLScan.io&#34;</strong> branch, add: <strong>&#34;Open URLs&#34;</strong></div>
+                                    <div class="step-url">
+                                        <code class="url-code">https://urlscan.io/search/#page.url:[Shortcut Input]</code>
+                                        <button class="copy-btn" onclick="copyText(event, &#39;https://urlscan.io/search/#page.url:[Shortcut Input]&#39;)">Copy</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-14">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 14)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 14</div>
+                                    <div class="step-text">In the <strong>&#34;🔒 Google Safe Browsing&#34;</strong> branch, add: <strong>&#34;Open URLs&#34;</strong></div>
+                                    <div class="step-url">
+                                        <code class="url-code">https://transparencyreport.google.com/safe-browsing/search?url=[EncodedURL]&amp;hl=en</code>
+                                        <button class="copy-btn" onclick="copyText(event, &#39;https://transparencyreport.google.com/safe-browsing/search?url=[EncodedURL]&amp;hl=en&#39;)">Copy</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-15">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 15)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 15</div>
+                                    <div class="step-text">In the <strong>&#34;🦆 DuckDuckGo&#34;</strong> branch, add: <strong>&#34;Open URLs&#34;</strong></div>
+                                    <div class="step-url">
+                                        <code class="url-code">https://duckduckgo.com/?q=site%3A[Shortcut Input]+tracker+privacy</code>
+                                        <button class="copy-btn" onclick="copyText(event, &#39;https://duckduckgo.com/?q=site%3A[Shortcut Input]+tracker+privacy&#39;)">Copy</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-16">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 16)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 16</div>
+                                    <div class="step-text">In the <strong>&#34;🌐 Open ALL&#34;</strong> branch:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>First add <strong>&#34;Show Alert&#34;</strong>: Title &#34;Opening 4 Scanners&#34;, Message &#34;Safari will open 4 tabs. Swipe between them to see each scanner&#39;s results.&#34;</li>
+                                        <li>Then add <strong>4 × &#34;Open URLs&#34;</strong> actions back-to-back, one for each scanner URL from steps 12-15</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-17">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 17)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 17</div>
+                                    <div class="step-text">After the entire <strong>Choose from Menu</strong> block, add: <strong>&#34;Show Notification&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">✅ Scan Launched</span></li>
+                                        <li><strong>Body:</strong> Check Safari for your results.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-18">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 18)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 18</div>
+                                    <div class="step-text">Tap the shortcut name at the top (currently says &#34;New Shortcut&#34;)</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Rename to:</strong> <span class="var-highlight">NMBV Quick Scan</span></li>
+                                        <li>Tap the icon → choose a shield or lock emoji</li>
+                                        <li>Tap <strong>Done</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="quickscan-19">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;quickscan&#39;, 19)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 19</div>
+                                    <div class="step-text">To add to Share Sheet:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Tap the settings icon (⊕) on the shortcut</li>
+                                        <li>Turn ON <strong>&#34;Use as Quick Action&#34;</strong></li>
+                                        <li>Turn ON <strong>&#34;Show in Share Sheet&#34;</strong></li>
+                                        <li>Tap <strong>Done</strong> ✅</li>
+                                    </ul>
+                                    <div class="step-hint">Your shortcut is now ready to use! Try it by sharing any URL from Safari.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="completion-banner">
+                            <span class="completion-text">🎉 Shortcut Complete! NMBV Quick Scan is ready to use.</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Shortcut 2: Deep Dive -->
+                <div class="shortcut-card" data-shortcut="deepdive">
+                    <div class="shortcut-header" onclick="toggleShortcut(&#39;deepdive&#39;)">
+                        <div class="shortcut-emoji">🔬</div>
+                        <div class="shortcut-info">
+                            <div class="shortcut-name">NMBV Deep Dive</div>
+                            <div class="shortcut-meta">
+                                <span class="step-count">11 steps</span>
+                                <span>Sandbox &amp; DNS</span>
+                            </div>
+                        </div>
+                        <span class="completion-badge">✅ Complete</span>
+                        <div class="shortcut-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="shortcut-content">
+                        <div class="shortcut-description">
+                            Sends URLs to advanced sandbox and DNS infrastructure analysis tools. Perfect for deep forensic analysis of suspicious sites.
+                        </div>
+                        <div class="steps-container">
+                            <div class="step-item" data-step="deepdive-1">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 1)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 1</div>
+                                    <div class="step-text">Create new shortcut. Add <strong>&#34;Receive Input from Share Sheet&#34;</strong> → URLs and Text, enable clipboard fallback.</div>
+                                    <div class="step-hint">Same input setup as Quick Scan</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-2">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 2)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 2</div>
+                                    <div class="step-text">Add input validation: <strong>If</strong> Shortcut Input has no value → <strong>Show Alert</strong> (&#34;No input&#34;) → <strong>Stop and Output</strong></div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-3">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 3)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 3</div>
+                                    <div class="step-text">After <strong>End If</strong>, add: <strong>&#34;URL Encode&#34;</strong> on Shortcut Input → Set variable: <span class="var-highlight">EncodedURL</span></div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-4">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 4)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 4</div>
+                                    <div class="step-text">Use <strong>&#34;Match Text&#34;</strong> to extract domain:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Pattern:</strong> <span class="var-highlight">(?:https?:\/\/)?(?:www\.)?([^\/\s?#]+)</span></li>
+                                        <li><strong>Input:</strong> Shortcut Input</li>
+                                        <li>Set variable: <span class="var-highlight">Domain</span></li>
+                                    </ul>
+                                    <div class="step-hint">This regex extracts just the domain (e.g., &#34;example.com&#34;) from any URL</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-5">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 5)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 5</div>
+                                    <div class="step-text">Add: <strong>&#34;Show Alert&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">⏱ Deep Scan Warning</span></li>
+                                        <li><strong>Message:</strong> Deep scanners may take 1–3 minutes. Your URL will open in Safari for analysis. Tap &#34;Let&#39;s Go&#34; when ready.</li>
+                                        <li><strong>Button label:</strong> Let&#39;s Go</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-6">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 6)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 6</div>
+                                    <div class="step-text">Add: <strong>&#34;Choose from Menu&#34;</strong> with these options:</div>
+                                    <ol style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>🧪 ANY.RUN Sandbox</li>
+                                        <li>📋 MXToolbox Blacklist</li>
+                                        <li>🌐 DNSChecker</li>
+                                        <li>📧 EmailChecker</li>
+                                        <li>🔬 Run ALL Deep Checks</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-7">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 7)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 7</div>
+                                    <div class="step-text"><strong>ANY.RUN branch</strong> → Add <strong>&#34;Open URLs&#34;</strong>:</div>
+                                    <div class="step-url">
+                                        <code class="url-code">https://app.any.run/#url=[EncodedURL]</code>
+                                        <button class="copy-btn" onclick="copyText(event, &#39;https://app.any.run/#url=[EncodedURL]&#39;)">Copy</button>
+                                    </div>
+                                    <div class="step-hint">ANY.RUN opens your URL in a live virtual machine and records everything it does</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-8">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 8)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 8</div>
+                                    <div class="step-text"><strong>MXToolbox branch</strong> → Add <strong>&#34;Open URLs&#34;</strong>:</div>
+                                    <div class="step-url">
+                                        <code class="url-code">https://mxtoolbox.com/SuperTool.aspx?action=blacklist%3a[Domain]&amp;run=toolpage</code>
+                                        <button class="copy-btn" onclick="copyText(event, &#39;https://mxtoolbox.com/SuperTool.aspx?action=blacklist%3a[Domain]&amp;run=toolpage&#39;)">Copy</button>
+                                    </div>
+                                    <div class="step-hint">Checks if the domain is on any email blacklists</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-9">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 9)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 9</div>
+                                    <div class="step-text"><strong>DNSChecker branch</strong> → Add <strong>&#34;Open URLs&#34;</strong>:</div>
+                                    <div class="step-url">
+                                        <code class="url-code">https://dnschecker.org/#A/[Domain]</code>
+                                        <button class="copy-btn" onclick="copyText(event, &#39;https://dnschecker.org/#A/[Domain]&#39;)">Copy</button>
+                                    </div>
+                                    <div class="step-hint">Shows DNS propagation across global servers</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-10">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 10)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 10</div>
+                                    <div class="step-text"><strong>EmailChecker branch</strong> → Add <strong>&#34;Open URLs&#34;</strong>:</div>
+                                    <div class="step-url">
+                                        <code class="url-code">https://www.emailchecker.com/search/[Domain]</code>
+                                        <button class="copy-btn" onclick="copyText(event, &#39;https://www.emailchecker.com/search/[Domain]&#39;)">Copy</button>
+                                    </div>
+                                    <div class="step-hint">Verifies domain email reputation and deliverability</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="deepdive-11">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;deepdive&#39;, 11)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 11</div>
+                                    <div class="step-text"><strong>Run ALL branch</strong>:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Add <strong>&#34;Show Alert&#34;</strong>: &#34;Opening 4 deep scanners&#34; — &#34;This will open 4 advanced analysis tools in separate Safari tabs. Each may take 1-3 minutes to complete.&#34;</li>
+                                        <li>Then add <strong>4 × &#34;Open URLs&#34;</strong> actions back-to-back with the URLs from steps 7-10</li>
+                                    </ul>
+                                    <div class="step-hint">Rename to &#34;NMBV Deep Dive&#34;, enable Share Sheet, Done ✅</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="completion-banner">
+                            <span class="completion-text">🎉 Shortcut Complete! NMBV Deep Dive is ready to use.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shortcut 3: AI Shield -->
+                <div class="shortcut-card" data-shortcut="aishield">
+                    <div class="shortcut-header" onclick="toggleShortcut(&#39;aishield&#39;)">
+                        <div class="shortcut-emoji">🤖</div>
+                        <div class="shortcut-info">
+                            <div class="shortcut-name">NMBV AI Shield</div>
+                            <div class="shortcut-meta">
+                                <span class="step-count">12 steps</span>
+                                <span>Code Analyzer</span>
+                            </div>
+                        </div>
+                        <span class="completion-badge">✅ Complete</span>
+                        <div class="shortcut-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="shortcut-content">
+                        <div class="shortcut-description">
+                            Analyzes any code, script, or suspicious text with free AI. Read-only analysis — nothing is ever executed.
+                        </div>
+                        <div class="steps-container">
+                            <div class="step-item" data-step="aishield-1">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 1)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 1</div>
+                                    <div class="step-text">Create new shortcut. Add <strong>&#34;Receive Input from Share Sheet&#34;</strong> → select <strong>Text</strong> (not URLs this time)</div>
+                                    <div class="step-hint">This shortcut analyzes code/text, not just URLs</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-2">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 2)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 2</div>
+                                    <div class="step-text">Add input validation same as before:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>If</strong> Shortcut Input has no value</li>
+                                        <li>→ <strong>Show Alert</strong>: &#34;No text to analyze&#34;</li>
+                                        <li>→ <strong>Stop and Output</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-3">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 3)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 3</div>
+                                    <div class="step-text">Add: <strong>&#34;Show Alert&#34;</strong> — Safety Disclaimer</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">🤖 AI Shield — Safe Analysis</span></li>
+                                        <li><strong>Message:</strong> NMBV will analyze this text for dangerous intent using free AI. Your content is NEVER run or executed. It is read-only analysis only.</li>
+                                        <li><strong>Buttons:</strong> Analyze It / Cancel</li>
+                                    </ul>
+                                    <div class="step-hint">If user taps Cancel → Stop and Output (end the shortcut)</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-4">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 4)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 4</div>
+                                    <div class="step-text">Add: <strong>&#34;Text&#34;</strong> action — paste this exact prompt:</div>
+                                    <div class="code-block">You are a cybersecurity expert. Analyze the following code or text for malicious intent. Do NOT execute it. Respond in this EXACT format:
+
+RISK: [1-10]
+VERDICT: [SAFE / SUSPICIOUS / DANGEROUS]
+WHAT IT DOES: [1-2 sentences]
+RED FLAGS: [bullet list or &#34;None detected&#34;]
+RECOMMENDATION: [one clear action for the user]
+
+Under 150 words total. TEXT TO ANALYZE:
+[insert Shortcut Input variable here]</div>
+                                    <div class="step-hint">At the end, tap to insert the Shortcut Input variable</div>
+                                    <div class="step-url">
+                                        <button class="copy-btn" onclick="copyText(event, &#39;You are a cybersecurity expert. Analyze the following code or text for malicious intent. Do NOT execute it. Respond in this EXACT format:\n\nRISK: [1-10]\nVERDICT: [SAFE / SUSPICIOUS / DANGEROUS]\nWHAT IT DOES: [1-2 sentences]\nRED FLAGS: [bullet list or " none="" detected"]\nrecommendation:="" [one="" clear="" action="" for="" the="" user]\n\nunder="" 150="" words="" total.="" text="" to="" analyze:\n')"="">Copy Prompt</button>
+                                    </div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Set variable: <span class="var-highlight">AIPrompt</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-5">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 5)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 5</div>
+                                    <div class="step-text">Add: <strong>&#34;URL Encode&#34;</strong> on AIPrompt → Set variable: <span class="var-highlight">EncodedPrompt</span></div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-6">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 6)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 6</div>
+                                    <div class="step-text">Add: <strong>&#34;Text&#34;</strong> action to build the API URL:</div>
+                                    <div class="step-url">
+                                        <code class="url-code">https://text.pollinations.ai/[EncodedPrompt]?model=openai</code>
+                                        <button class="copy-btn" onclick="copyText(event, &#39;https://text.pollinations.ai/[EncodedPrompt]?model=openai&#39;)">Copy</button>
+                                    </div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Set variable: <span class="var-highlight">AIRequestURL</span></li>
+                                    </ul>
+                                    <div class="step-hint">Pollinations AI is 100% free, no account needed</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-7">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 7)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 7</div>
+                                    <div class="step-text">Add: <strong>&#34;Show Notification&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">⏳ Analyzing...</span></li>
+                                        <li><strong>Body:</strong> AI is reading the content. This takes 5–10 seconds.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-8">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 8)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 8</div>
+                                    <div class="step-text">Add: <strong>&#34;Get Contents of URL&#34;</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>URL:</strong> <span class="var-highlight">AIRequestURL</span> variable</li>
+                                        <li><strong>Method:</strong> GET</li>
+                                        <li>Set variable: <span class="var-highlight">AIResponse</span></li>
+                                    </ul>
+                                    <div class="step-hint">The response body is plain text — no JSON parsing needed</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-9">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 9)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 9</div>
+                                    <div class="step-text">Add conditional logic to set risk emoji:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>If</strong> AIResponse contains <span class="var-highlight">&#34;DANGEROUS&#34;</span> → Set Variable <span class="var-highlight">RiskEmoji = 🔴</span></li>
+                                        <li><strong>Otherwise If</strong> AIResponse contains <span class="var-highlight">&#34;SUSPICIOUS&#34;</span> → Set Variable <span class="var-highlight">RiskEmoji = 🟡</span></li>
+                                        <li><strong>Otherwise</strong> → Set Variable <span class="var-highlight">RiskEmoji = 🟢</span></li>
+                                        <li><strong>End If</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-10">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 10)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 10</div>
+                                    <div class="step-text">Add: <strong>&#34;Show Alert&#34;</strong> to display results:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">[RiskEmoji] AI Analysis Complete</span></li>
+                                        <li><strong>Message:</strong> <span class="var-highlight">[AIResponse variable]</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-11">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 11)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 11</div>
+                                    <div class="step-text">Add: <strong>&#34;Choose from Menu&#34;</strong> — &#34;What would you like to do?&#34;</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>📋 Copy Result</strong> branch: <strong>&#34;Copy to Clipboard&#34;</strong> [AIResponse]</li>
+                                        <li><strong>🔍 Scan on VirusTotal</strong> branch: URL Encode [Shortcut Input] → Open URLs VirusTotal URL</li>
+                                        <li><strong>✅ Done</strong> branch: Stop and Output</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="aishield-12">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;aishield&#39;, 12)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 12</div>
+                                    <div class="step-text">Rename to <strong>&#34;NMBV AI Shield&#34;</strong>, enable Share Sheet, Done ✅</div>
+                                    <div class="step-hint">Test it by copying some code and running the shortcut!</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="completion-banner">
+                            <span class="completion-text">🎉 Shortcut Complete! NMBV AI Shield is ready to use.</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Shortcut 4: Scam Check -->
+                <div class="shortcut-card" data-shortcut="scamcheck">
+                    <div class="shortcut-header" onclick="toggleShortcut(&#39;scamcheck&#39;)">
+                        <div class="shortcut-emoji">🚨</div>
+                        <div class="shortcut-info">
+                            <div class="shortcut-name">NMBV Scam Check</div>
+                            <div class="shortcut-meta">
+                                <span class="step-count">10 steps</span>
+                                <span>Phishing Detector</span>
+                            </div>
+                        </div>
+                        <span class="completion-badge">✅ Complete</span>
+                        <div class="shortcut-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="shortcut-content">
+                        <div class="shortcut-description">
+                            Detects phishing, scam SMS, fake emails, and suspicious messages using AI + specialist tools.
+                        </div>
+                        <div class="steps-container">
+                            <div class="step-item" data-step="scamcheck-1">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 1)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 1</div>
+                                    <div class="step-text">Create new shortcut. Add <strong>&#34;Receive Input from Share Sheet&#34;</strong> → Text, enable clipboard fallback. Add input validation (If no value → Alert → Stop).</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="scamcheck-2">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 2)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 2</div>
+                                    <div class="step-text">Add: <strong>&#34;Choose from Menu&#34;</strong> with these options:</div>
+                                    <ol style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>🤖 AI Scam Analysis (instant)</li>
+                                        <li>🛡 Bitdefender Scamio</li>
+                                        <li>🔍 McAfee AI Detector</li>
+                                        <li>🔬 Run All Checks</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="scamcheck-3">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 3)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 3</div>
+                                    <div class="step-text"><strong>AI Scam Analysis branch</strong> — Add <strong>&#34;Text&#34;</strong> action with this prompt:</div>
+                                    <div class="code-block">You are an expert fraud investigator. Analyze this message for scam indicators. Respond in EXACT format:
+
+SCAM SCORE: [0-10]
+VERDICT: [LEGITIMATE / LIKELY SCAM / DEFINITE SCAM]
+TACTICS: [list from: urgency, fake authority, prize bait, fear/threat, link harvesting, impersonation, too-good-to-be-true — or &#34;None&#34;]
+EXPLANATION: [2 sentences]
+ACTION: [one clear thing the user should do]
+
+MESSAGE:
+[insert Shortcut Input]</div>
+                                    <div class="step-url">
+                                        <button class="copy-btn" onclick="copyText(event, &#39;You are an expert fraud investigator. Analyze this message for scam indicators. Respond in EXACT format:\n\nSCAM SCORE: [0-10]\nVERDICT: [LEGITIMATE / LIKELY SCAM / DEFINITE SCAM]\nTACTICS: [list from: urgency, fake authority, prize bait, fear/threat, link harvesting, impersonation, too-good-to-be-true — or " none"]\nexplanation:="" [2="" sentences]\naction:="" [one="" clear="" thing="" the="" user="" should="" do]\n\nmessage:\n')"="">Copy Prompt</button>
+                                    </div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Set variable: <span class="var-highlight">ScamPrompt</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="scamcheck-4">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 4)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 4</div>
+                                    <div class="step-text">Build and call the AI API:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>URL Encode</strong> ScamPrompt → variable <span class="var-highlight">EncodedScamPrompt</span></li>
+                                        <li><strong>Text</strong> action: <code class="url-code">https://text.pollinations.ai/[EncodedScamPrompt]?model=openai</code> → variable <span class="var-highlight">ScamRequestURL</span></li>
+                                        <li><strong>Get Contents of URL</strong> (GET) → variable <span class="var-highlight">ScamResponse</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="scamcheck-5">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 5)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 5</div>
+                                    <div class="step-text">Add risk emoji logic:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>If</strong> ScamResponse contains <span class="var-highlight">&#34;DEFINITE SCAM&#34;</span> → RiskEmoji = 🔴</li>
+                                        <li><strong>Otherwise If</strong> contains <span class="var-highlight">&#34;LIKELY SCAM&#34;</span> → RiskEmoji = 🟡</li>
+                                        <li><strong>Otherwise</strong> → RiskEmoji = 🟢</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="scamcheck-6">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 6)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 6</div>
+                                    <div class="step-text">Add: <strong>&#34;Show Alert&#34;</strong> to display results:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">[RiskEmoji] Scam Analysis</span></li>
+                                        <li><strong>Message:</strong> <span class="var-highlight">[ScamResponse]</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="scamcheck-7">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 7)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 7</div>
+                                    <div class="step-text"><strong>Bitdefender Scamio branch:</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Add <strong>&#34;Show Alert&#34;</strong>: &#34;Bitdefender Scamio will open. Paste your suspicious message into the chat on the page.&#34;</li>
+                                        <li>Add <strong>&#34;Open URLs&#34;</strong>: 
+                                            <div class="step-url" style="margin-top: 8px;">
+                                                <code class="url-code">https://www.bitdefender.com/en-us/scamio</code>
+                                                <button class="copy-btn" onclick="copyText(event, &#39;https://www.bitdefender.com/en-us/scamio&#39;)">Copy</button>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="scamcheck-8">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 8)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 8</div>
+                                    <div class="step-text"><strong>McAfee AI Detector branch:</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Add <strong>&#34;Show Alert&#34;</strong>: &#34;McAfee AI Detector will open. Paste or upload your content.&#34;</li>
+                                        <li>Add <strong>&#34;Open URLs&#34;</strong>:
+                                            <div class="step-url" style="margin-top: 8px;">
+                                                <code class="url-code">https://www.mcafee.com/en-us/ai-deepfake-detector.html</code>
+                                                <button class="copy-btn" onclick="copyText(event, &#39;https://www.mcafee.com/en-us/ai-deepfake-detector.html&#39;)">Copy</button>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="scamcheck-9">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 9)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 9</div>
+                                    <div class="step-text"><strong>Run All branch:</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Run AI analysis (steps 3-6) first, show result</li>
+                                        <li>Then open both web tools (Bitdefender and McAfee) with their alerts</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="scamcheck-10">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;scamcheck&#39;, 10)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 10</div>
+                                    <div class="step-text">Rename to <strong>&#34;NMBV Scam Check&#34;</strong>, enable Share Sheet, Done ✅</div>
+                                    <div class="step-hint">Perfect for checking suspicious texts, emails, and DMs!</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="completion-banner">
+                            <span class="completion-text">🎉 Shortcut Complete! NMBV Scam Check is ready to use.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shortcut 5: Master Console -->
+                <div class="shortcut-card" data-shortcut="master">
+                    <div class="shortcut-header" onclick="toggleShortcut(&#39;master&#39;)">
+                        <div class="shortcut-emoji">🛡</div>
+                        <div class="shortcut-info">
+                            <div class="shortcut-name">NMBV (Master Console)</div>
+                            <div class="shortcut-meta">
+                                <span class="step-count">7 steps</span>
+                                <span>Central Hub</span>
+                            </div>
+                        </div>
+                        <span class="completion-badge">✅ Complete</span>
+                        <div class="shortcut-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="shortcut-content">
+                        <div class="shortcut-description">
+                            Central hub — launch any NMBV tool from one tap. No input required. This is your command center.
+                        </div>
+                        <div class="steps-container">
+                            <div class="step-item" data-step="master-1">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;master&#39;, 1)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 1</div>
+                                    <div class="step-text">Create new shortcut. <strong>Do NOT add a &#34;Receive Input&#34; action</strong> — this shortcut runs standalone.</div>
+                                    <div class="step-hint">This is different from the others — no Share Sheet integration needed</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="master-2">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;master&#39;, 2)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 2</div>
+                                    <div class="step-text">Add: <strong>&#34;Show Alert&#34;</strong> — Welcome screen</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">🛡 NMBV | noMoreBadViruses</span></li>
+                                        <li><strong>Message:</strong> Your personal cybersecurity layer. Select a tool below to get started.</li>
+                                        <li><strong>Button:</strong> Let&#39;s Go</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="master-3">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;master&#39;, 3)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 3</div>
+                                    <div class="step-text">Add: <strong>&#34;Choose from Menu&#34;</strong> with these options:</div>
+                                    <ol style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>⚡ Quick Scan — URL Reputation</li>
+                                        <li>🔬 Deep Dive — Sandbox &amp; DNS</li>
+                                        <li>🤖 AI Shield — Code Analyzer</li>
+                                        <li>🚨 Scam Check — Messages</li>
+                                        <li>ℹ️ About NMBV</li>
+                                        <li>🔄 Check for Updates</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="master-4">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;master&#39;, 4)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 4</div>
+                                    <div class="step-text">For each of shortcuts 1–4, add <strong>&#34;Run Shortcut&#34;</strong> action:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Quick Scan branch:</strong> Run Shortcut → &#34;NMBV Quick Scan&#34;</li>
+                                        <li><strong>Deep Dive branch:</strong> Run Shortcut → &#34;NMBV Deep Dive&#34;</li>
+                                        <li><strong>AI Shield branch:</strong> Run Shortcut → &#34;NMBV AI Shield&#34;</li>
+                                        <li><strong>Scam Check branch:</strong> Run Shortcut → &#34;NMBV Scam Check&#34;</li>
+                                    </ul>
+                                    <div class="step-hint">You must have already created all 4 shortcuts for these to appear in the list</div>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="master-5">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;master&#39;, 5)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 5</div>
+                                    <div class="step-text"><strong>About NMBV branch</strong> — Add <strong>&#34;Show Alert&#34;</strong>:</div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li><strong>Title:</strong> <span class="var-highlight">🛡 About NMBV</span></li>
+                                        <li><strong>Message:</strong> noMoreBadViruses v1.0 — A free iOS cybersecurity toolkit. Scan any URL, message, file, or code across 12+ security engines. 🔄 New scanners added every 2 weeks. 🔒 No data stored. 🤖 AI powered. 💰 Free forever.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="master-6">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;master&#39;, 6)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 6</div>
+                                    <div class="step-text"><strong>Check for Updates branch:</strong></div>
+                                    <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px;">
+                                        <li>Add <strong>&#34;Show Alert&#34;</strong>: &#34;You&#39;re running NMBV v1.0. Tap below to check for the latest version and new scanners.&#34;</li>
+                                        <li>Add <strong>&#34;Open URLs&#34;</strong>: 
+                                            <div class="step-url" style="margin-top: 8px;">
+                                                <code class="url-code">https://nmbv.app</code>
+                                                <button class="copy-btn" onclick="copyText(event, &#39;https://nmbv.app&#39;)">Copy</button>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-item" data-step="master-7">
+                                <div class="step-checkbox" onclick="toggleStep(&#39;master&#39;, 7)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-number">STEP 7</div>
+                                    <div class="step-text">Rename to <strong>&#34;NMBV&#34;</strong>, set icon to shield emoji, enable in Share Sheet, Done ✅</div>
+                                    <div class="step-hint">Add this to your home screen for quick access to all NMBV tools!</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="completion-banner">
+                            <span class="completion-text">🎉 Master Console Complete! All 5 NMBV shortcuts are ready.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Scanners Reference Section -->
+        <section class="section fade-in" id="tools">
+            <h2 class="section-title">Scanners Reference</h2>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; line-height: 1.6;">
+                NMBV integrates with 12+ industry-leading security engines. Here&#39;s what each one does:
+            </p>
+            <div class="scanners-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scanner</th>
+                            <th>What It Checks</th>
+                            <th>Speed</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="scanner-name">VirusTotal</span></td>
+                            <td>72 antivirus engines</td>
+                            <td><span class="speed-badge speed-fast">⚡ Fast</span></td>
+                            <td>Any URL or file hash</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">URLScan.io</span></td>
+                            <td>Live DOM screenshot</td>
+                            <td><span class="speed-badge speed-fast">⚡ Fast</span></td>
+                            <td>Suspicious links</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">Google Safe Browsing</span></td>
+                            <td>Phishing/malware DB</td>
+                            <td><span class="speed-badge speed-fast">⚡ Fast</span></td>
+                            <td>Quick gut check</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">DuckDuckGo Privacy</span></td>
+                            <td>Tracker networks</td>
+                            <td><span class="speed-badge speed-fast">⚡ Fast</span></td>
+                            <td>Privacy grade</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">ANY.RUN</span></td>
+                            <td>Live VM sandbox</td>
+                            <td><span class="speed-badge speed-medium">🕐 2-3 min</span></td>
+                            <td>Suspicious executables</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">MXToolbox</span></td>
+                            <td>Email domain blacklist</td>
+                            <td><span class="speed-badge speed-fast">⚡ Fast</span></td>
+                            <td>Email domains</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">DNSChecker</span></td>
+                            <td>DNS propagation</td>
+                            <td><span class="speed-badge speed-fast">⚡ Fast</span></td>
+                            <td>New/suspicious domains</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">EmailChecker</span></td>
+                            <td>Disposable email</td>
+                            <td><span class="speed-badge speed-fast">⚡ Fast</span></td>
+                            <td>Burner emails</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">Bitdefender Scamio</span></td>
+                            <td>AI scam detector</td>
+                            <td><span class="speed-badge speed-ai">🤖 AI</span></td>
+                            <td>Text messages</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">McAfee AI</span></td>
+                            <td>Deepfake detector</td>
+                            <td><span class="speed-badge speed-ai">🤖 AI</span></td>
+                            <td>AI-generated content</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">NMBV AI Shield</span></td>
+                            <td>Code intent analysis</td>
+                            <td><span class="speed-badge speed-ai">🤖 AI</span></td>
+                            <td>Scripts and code</td>
+                        </tr>
+                        <tr>
+                            <td><span class="scanner-name">NMBV Scam AI</span></td>
+                            <td>Phishing text analysis</td>
+                            <td><span class="speed-badge speed-ai">🤖 AI</span></td>
+                            <td>Suspicious messages</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section fade-in" id="about">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        Is NMBV really free?
+                        <div class="faq-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes, completely free forever. The AI analysis uses Pollinations.ai, a free open-source AI service with no account required. All the URL scanners are free public services. NMBV will never charge you — it&#39;s a community security tool.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        Does NMBV store my data?
+                        <div class="faq-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            No. NMBV is just shortcuts running on your device — nothing is logged or stored by NMBV itself. When you scan a URL, it goes directly to the scanner&#39;s website (like VirusTotal). When you use AI analysis, your text goes to Pollinations.ai for analysis only. Your data never touches NMBV servers because NMBV doesn&#39;t have servers.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        Why can&#39;t I download a .shortcut file?
+                        <div class="faq-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Apple requires shortcuts to be cryptographically signed on iOS 15+. No tool can generate a signed .shortcut file that will install on your iPhone. This guide helps you build them directly — which means they&#39;re yours, trusted by your device, and you can see exactly what each shortcut does before using it.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        What if a scanner says something is dangerous?
+                        <div class="faq-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Don&#39;t open the link or run the code. Delete the message. If it&#39;s an email, mark it as spam/phishing. If it&#39;s a text, block the sender and report it to your carrier (forward to 7726 in the US). When in doubt, verify through an official channel — call your bank directly, don&#39;t use numbers from suspicious messages.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        How do I update NMBV?
+                        <div class="faq-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            When new scanners are added, this page is updated. Bookmark it and check back every 2 weeks. You can also tap &#34;Check for Updates&#34; in the Master Console shortcut, which opens nmbv.app. Major updates will be announced there with new shortcut instructions.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="footer-shield">🛡</div>
+                <div class="footer-tagline">Scan first. Stay safe. Always.</div>
+            </div>
+
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <p>NMBV (noMoreBadViruses) is a free, open cybersecurity toolkit for iOS. Built for everyday users who want professional-grade security without complexity.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Scanners</h4>
+                    <p>VirusTotal · URLScan.io · Google Safe Browsing · DuckDuckGo · ANY.RUN · MXToolbox · DNSChecker · EmailChecker · Bitdefender Scamio · McAfee AI</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <p>For personal use only. Not affiliated with any third-party scanner. Results are informational only and do not constitute professional security advice.</p>
+                </div>
+            </div>
+
+            <div class="footer-actions">
+                <button class="footer-btn" onclick="resetProgress()">↺ Reset Progress</button>
+            </div>
+
+            <div class="footer-copyright">
+                © 2026 NMBV — noMoreBadViruses. All rights reserved. For personal use only. NMBV is not affiliated with VirusTotal, ANY.RUN, Bitdefender, McAfee, Google, or any third-party service referenced herein. Results are informational only and do not constitute professional security advice. Use at your own risk.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="bottom-nav-content">
+            <a class="nav-item active" href="index.html#home" onclick="setActiveNav(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Home
+            </a>
+            <a class="nav-item" href="index.html#shortcuts" onclick="setActiveNav(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Shortcuts
+            </a>
+            <a class="nav-item" href="index.html#tools" onclick="setActiveNav(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                Tools
+            </a>
+            <a class="nav-item" href="index.html#about" onclick="setActiveNav(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16v-4M12 8h.01"></path>
+                </svg>
+                About
+            </a>
+        </div>
+    </nav>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" onclick="scrollToTop()" id="backToTop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"></path>
+        </svg>
+    </button>
+
+    <script>
+        // Progress tracking state
+        const STORAGE_KEY = 'nmbv_progress';
+        const shortcutSteps = {
+            quickscan: 19,
+            deepdive: 11,
+            aishield: 12,
+            scamcheck: 10,
+            master: 7
+        };
+
+        // Load progress from localStorage
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error('Failed to load progress:', e);
+            }
+            return {};
+        }
+
+        // Save progress to localStorage
+        function saveProgress(progress) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+            } catch (e) {
+                console.error('Failed to save progress:', e);
+            }
+        }
+
+        // Get current progress
+        let progress = loadProgress();
+
+        // Toggle step completion
+        function toggleStep(shortcutId, stepNum) {
+            const key = `${shortcutId}-${stepNum}`;
+            progress[key] = !progress[key];
+            saveProgress(progress);
+            
+            // Update UI
+            const stepEl = document.querySelector(`[data-step="${key}"]`);
+            if (stepEl) {
+                stepEl.classList.toggle('completed', progress[key]);
+            }
+            
+            // Update shortcut completion status
+            updateShortcutStatus(shortcutId);
+            
+            // Update overall progress
+            updateProgressBar();
+        }
+
+        // Update shortcut completion status
+        function updateShortcutStatus(shortcutId) {
+            const totalSteps = shortcutSteps[shortcutId];
+            let completedSteps = 0;
+            
+            for (let i = 1; i <= totalSteps; i++) {
+                if (progress[`${shortcutId}-${i}`]) {
+                    completedSteps++;
+                }
+            }
+            
+            const card = document.querySelector(`[data-shortcut="${shortcutId}"]`);
+            if (card) {
+                card.classList.toggle('completed', completedSteps === totalSteps);
+            }
+        }
+
+        // Update overall progress bar
+        function updateProgressBar() {
+            let totalSteps = 0;
+            let completedSteps = 0;
+            
+            for (const [shortcutId, count] of Object.entries(shortcutSteps)) {
+                totalSteps += count;
+                for (let i = 1; i <= count; i++) {
+                    if (progress[`${shortcutId}-${i}`]) {
+                        completedSteps++;
+                    }
+                }
+            }
+            
+            const percent = totalSteps > 0 ? Math.round((completedSteps / totalSteps) * 100) : 0;
+            
+            document.getElementById('progressFill').style.width = `${percent}%`;
+            document.getElementById('progressText').textContent = `${percent}%`;
+        }
+
+        // Toggle shortcut accordion
+        function toggleShortcut(shortcutId) {
+            const card = document.querySelector(`[data-shortcut="${shortcutId}"]`);
+            const wasActive = card.classList.contains('active');
+            
+            // Close all shortcuts
+            document.querySelectorAll('.shortcut-card').forEach(c => {
+                c.classList.remove('active');
+            });
+            
+            // Open clicked one if it wasn't active
+            if (!wasActive) {
+                card.classList.add('active');
+            }
+        }
+
+        // Toggle FAQ accordion
+        function toggleFaq(item) {
+            const wasActive = item.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-item').forEach(f => {
+                f.classList.remove('active');
+            });
+            
+            // Open clicked one if it wasn't active
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Copy text to clipboard
+        async function copyText(event, text) {
+            event.stopPropagation();
+            
+            try {
+                await navigator.clipboard.writeText(text);
+                
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied ✓';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy:', err);
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                const btn = event.target;
+                btn.textContent = 'Copied ✓';
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                }, 2000);
+            }
+        }
+
+        // Reset all progress
+        function resetProgress() {
+            if (confirm('Are you sure? This will reset all your progress.')) {
+                progress = {};
+                saveProgress(progress);
+                
+                // Reset all UI
+                document.querySelectorAll('.step-item').forEach(el => {
+                    el.classList.remove('completed');
+                });
+                document.querySelectorAll('.shortcut-card').forEach(el => {
+                    el.classList.remove('completed');
+                });
+                
+                updateProgressBar();
+            }
+        }
+
+        // Set active nav item
+        function setActiveNav(el) {
+            document.querySelectorAll('.nav-item').forEach(n => {
+                n.classList.remove('active');
+            });
+            el.classList.add('active');
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Back to top visibility
+        function handleScroll() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+            
+            // Update active nav based on scroll position
+            const sections = ['home', 'shortcuts', 'tools', 'about'];
+            const scrollPos = window.scrollY + 100;
+            
+            for (const section of sections) {
+                const el = document.getElementById(section);
+                if (el) {
+                    const top = el.offsetTop;
+                    const bottom = top + el.offsetHeight;
+                    
+                    if (scrollPos >= top && scrollPos < bottom) {
+                        document.querySelectorAll('.nav-item').forEach(n => {
+                            n.classList.remove('active');
+                        });
+                        const navItem = document.querySelector(`a[href="#${section}"]`);
+                        if (navItem) navItem.classList.add('active');
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Fade in elements on scroll
+        function handleFadeIn() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 50) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // Initialize
+        function init() {
+            // Restore checkbox states
+            for (const key in progress) {
+                if (progress[key]) {
+                    const stepEl = document.querySelector(`[data-step="${key}"]`);
+                    if (stepEl) {
+                        stepEl.classList.add('completed');
+                    }
+                }
+            }
+            
+            // Update shortcut statuses
+            for (const shortcutId of Object.keys(shortcutSteps)) {
+                updateShortcutStatus(shortcutId);
+            }
+            
+            // Update progress bar
+            updateProgressBar();
+            
+            // Initial fade-in
+            handleFadeIn();
+        }
+
+        // Event listeners
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleFadeIn);
+        window.addEventListener('load', init);
+
+        // Handle offline/online
+        window.addEventListener('online', () => {
+            console.log('NMBV: Back online');
+        });
+        window.addEventListener('offline', () => {
+            console.log('NMBV: Offline mode — progress still saved locally');
+        });
+    </script>
+
+
+</body></html>
